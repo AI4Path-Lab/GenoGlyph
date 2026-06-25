@@ -1,0 +1,37 @@
+# GenoGlyph GitHub Pages Configuration
+title: GenoGlyph
+description: >
+  A deep learning framework for pan-cancer genomic inference and prognostic 
+  stratification from H&E whole-slide images.
+baseurl: "/GenoGlyph"   # Change to "" if using a custom domain
+url: "https://AI4Path-Lab.github.io"
+
+# Theme — we use our own CSS, so no remote theme needed
+# theme: minima  # commented out; pure static HTML
+
+# Exclude files from Jekyll build
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# Collections (optional, if you add data files later)
+# collections:
+#   results:
+#     output: false
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: null   # No Jekyll layout — we use our own HTML structure
+
+# Plugins (GitHub Pages safe)
+plugins: []
+
+# Build settings
+markdown: kramdown
+highlighter: rouge

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GenoGlyph · Results</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .delta-pos{color:var(--scarlet);font-weight:700}
+    .delta-neg{color:#0066AA;font-weight:700}
+    .hidden{display:none}
+    .pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+    .pc-sub{font-size:.75rem;color:var(--ink-muted);margin-top:.3rem}
+    .pc-cancer-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.25rem 0;border-bottom:1px solid var(--border)}
+    .pc-cancer-row:last-child{border-bottom:none}
+  </style>
+</head>
+<body>
+<header id="site-header"></header>
+<div style="background:var(--ink);color:var(--white);padding:3rem 0">
+  <div class="container">
+    <p class="eyebrow">Mutation Prediction Performance</p>
+    <h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">Results</h1>
+    <p style="color:rgba(255,255,255,.6);margin-top:.5rem;max-width:660px">Cross-validated AUC, accuracy, sensitivity, and specificity across 34 cancer-type–gene tasks — with comparisons against three independent prior benchmarks.</p>
+  </div>
+</div>
+
+<!-- BENCHMARK TABS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Benchmark Comparison</p>
+      <h2>GenoGlyph vs Three Prior Methods</h2>
+      <p>Comparisons use identical training data, ground-truth labels, and cancer types wherever possible. Note: GenoGlyph is optimized for clinical sensitivity/specificity balance, not AUC maximization — AUC may be slightly conservative.</p>
+    </div>
+    <div class="tab-bar reveal" id="bench-tabs">
+      <button class="tab active" data-panel="panel-kather">Kather et al. (2021)</button>
+      <button class="tab" data-panel="panel-saldanha">Saldanha et al. (2023)</button>
+      <button class="tab" data-panel="panel-chen">Chen et al. (2023)</button>
+    </div>
+    <div id="panel-kather" class="tab-panel active">
+      <div style="margin-bottom:.75rem;font-size:.82rem;color:var(--ink-muted)">Cancer type-specific AUC comparison. GenoGlyph used 5-fold CV; Kather et al. used 3-fold CV and reported pooled AUC, so we did the same for this comparison. Labels are identical (Kather et al. release). <a href="https://pubmed.ncbi.nlm.nih.gov/33763651/" target="_blank" style="color:var(--scarlet)">PubMed ↗</a></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Cancer</th><th>Gene</th><th>Kather AUC</th><th>GenoGlyph AUC</th><th>Δ AUC</th></tr></thead><tbody id="kather-body"></tbody></table></div>
+    </div>
+    <div id="panel-saldanha" class="tab-panel">
+      <div style="margin-bottom:.75rem;font-size:.82rem;color:var(--ink-muted)">Training data and ground-truth labels identical. Both methods report 5-fold CV as mean ± SD. Exact fold splits may differ. <a href="https://www.nature.com/articles/s41698-023-00365-0" target="_blank" style="color:var(--scarlet)">Nature npj ↗</a></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Cancer</th><th>Gene</th><th>Saldanha AUC (mean±SD)</th><th>GenoGlyph AUC (mean±SD)</th><th>Δ AUC</th></tr></thead><tbody id="saldanha-body"></tbody></table></div>
+    </div>
+    <div id="panel-chen" class="tab-panel">
+      <div style="margin-bottom:.75rem;font-size:.82rem;color:var(--ink-muted)">Closest available methodological alignment; minor protocol differences noted. <a href="https://pathsocjournals.onlinelibrary.wiley.com/doi/10.1002/cjp2.302" target="_blank" style="color:var(--scarlet)">JCP2 ↗</a></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Cancer</th><th>Gene</th><th>Chen AUC (mean±SD)</th><th>GenoGlyph AUC (mean±SD)</th><th>Δ AUC</th><th>Note</th></tr></thead><tbody id="chen-body"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAN-CANCER ORGAN-AGNOSTIC RESULTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Pan-Cancer Organ-Agnostic Models</p>
+      <h2>Per-Cancer AUC · Acc · Sen · Spe</h2>
+      <p>Six pan-cancer models trained across all available cancer types and evaluated both within-cancer and via Leave-One-Cancer-Out (LOCO) protocol. Each cancer type was held out in turn during training and used exclusively for testing.</p>
+    </div>
+    <div class="tab-bar reveal" id="gene-tabs"></div>
+    <div id="gene-panels"></div>
+  </div>
+</section>
+
+<!-- LOCO SUMMARY -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Leave-One-Cancer-Out (LOCO) Summary</p>
+      <h2>Mean Cross-Tissue Generalizability</h2>
+      <p>Performance across held-out cancer types, averaged over all LOCO folds. Demonstrates tissue-invariant morphological signal.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <thead><tr><th>Gene</th><th>Training Cases</th><th>Mean LOCO AUC</th><th>Mean LOCO Acc</th><th>Mean LOCO Sen</th><th>Mean LOCO Spe</th></tr></thead>
+        <tbody id="loco-summary"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="site-data.js"></script><script src="site.js"></script>
+<script>
+renderHeader('results'); renderFooter();
+initTabs('#bench-tabs', '.tab-panel');
+
+// Kather table
+const kb = document.getElementById('kather-body');
+SITE_DATA.mutationResults.kather.forEach(r => {
+  const d = (r.geno - r.prior).toFixed(2);
+  const cls = parseFloat(d) >= 0 ? 'delta-pos' : 'delta-neg';
+  const sign = parseFloat(d) >= 0 ? '+' : '';
+  kb.innerHTML += `<tr><td><strong>${r.cancer}</strong></td><td><span class="gene-pill">${r.gene}</span></td><td>${r.prior.toFixed(2)}</td><td style="font-weight:800;color:var(--scarlet)">${r.geno.toFixed(2)}</td><td class="${cls}">${sign}${d}</td></tr>`;
+});
+
+// Saldanha table
+const sb = document.getElementById('saldanha-body');
+SITE_DATA.mutationResults.saldanha.forEach(r => {
+  const d = (r.genoN - r.priorN).toFixed(3);
+  const cls = parseFloat(d) >= 0 ? 'delta-pos' : 'delta-neg';
+  const sign = parseFloat(d) >= 0 ? '+' : '';
+  sb.innerHTML += `<tr><td><strong>${r.cancer}</strong></td><td><span class="gene-pill">${r.gene}</span></td><td>${r.prior}</td><td style="font-weight:800;color:var(--scarlet)">${r.geno}</td><td class="${cls}">${sign}${d}</td></tr>`;
+});
+
+// Chen table
+const chb = document.getElementById('chen-body');
+SITE_DATA.mutationResults.chen.forEach(r => {
+  const d = (r.genoN - r.priorN).toFixed(3);
+  const cls = parseFloat(d) >= 0 ? 'delta-pos' : 'delta-neg';
+  const sign = parseFloat(d) >= 0 ? '+' : '';
+  chb.innerHTML += `<tr><td><strong>${r.cancer}</strong></td><td><span class="gene-pill">${r.gene}</span></td><td>${r.prior}</td><td style="font-weight:800;color:var(--scarlet)">${r.geno}</td><td class="${cls}">${sign}${d}</td><td style="font-size:.75rem;color:var(--ink-muted)">${r.note||''}</td></tr>`;
+});
+
+// Pan-cancer gene tabs
+const geneTabBar = document.getElementById('gene-tabs');
+const genePanels = document.getElementById('gene-panels');
+SITE_DATA.panCancerResults.forEach((g, i) => {
+  const isFirst = i === 0;
+  geneTabBar.innerHTML += `<button class="tab${isFirst?' active':''}" data-panel="pg-${g.gene}">${g.gene}</button>`;
+
+  const rows = g.perCancer.map(c => {
+    return `<tr>
+      <td><strong>${c.cancer}</strong></td>
+      <td style="font-weight:700;color:var(--scarlet)">${c.auc.toFixed(3)}</td>
+      <td><div class="auc-bar-wrap"><div class="auc-bar" style="width:${Math.round(c.auc*110)}px"></div></div></td>
+      <td>${(c.acc*100).toFixed(1)}%</td>
+      <td>${(c.sen*100).toFixed(1)}%</td>
+      <td>${(c.spe*100).toFixed(1)}%</td>
+    </tr>`;
+  }).join('');
+
+  const lm = g.locoMean;
+  genePanels.innerHTML += `
+    <div id="pg-${g.gene}" class="tab-panel${isFirst?' active':''}">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+        <span class="gene-pill" style="font-size:1rem">${g.gene}</span>
+        <span style="font-size:.85rem;color:var(--ink-muted)">${g.cases.toLocaleString()} total training cases · ${g.perCancer.length} cancer types</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Cancer Type</th><th>AUC</th><th style="min-width:100px"></th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr style="background:rgba(187,0,0,.05)">
+            <td><strong>LOCO Mean ± cross-cancer</strong></td>
+            <td style="font-weight:800;color:var(--scarlet)">${lm.auc.toFixed(3)}</td>
+            <td></td>
+            <td><strong>${(lm.acc*100).toFixed(1)}%</strong></td>
+            <td><strong>${(lm.sen*100).toFixed(1)}%</strong></td>
+            <td><strong>${(lm.spe*100).toFixed(1)}%</strong></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>`;
+});
+
+initTabs('#gene-tabs', '#gene-panels .tab-panel');
+
+// LOCO summary
+const locoEl = document.getElementById('loco-summary');
+SITE_DATA.panCancerResults.forEach(g => {
+  const lm = g.locoMean;
+  locoEl.innerHTML += `<tr>
+    <td><span class="gene-pill">${g.gene}</span></td>
+    <td>${g.cases.toLocaleString()}</td>
+    <td style="font-weight:800;color:var(--scarlet)">${lm.auc.toFixed(3)}</td>
+    <td>${(lm.acc*100).toFixed(1)}%</td>
+    <td>${(lm.sen*100).toFixed(1)}%</td>
+    <td>${(lm.spe*100).toFixed(1)}%</td>
+  </tr>`;
+});
+</script>
+</body></html>

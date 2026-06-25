@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GenoGlyph · Pan-Cancer Genomic Inference from H&E Histopathology</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">AI4Path Lab · Department of Pathology · The Ohio State University</p>
+        <h1>Decoding the Language<br>of Histopathology</h1>
+        <p class="hero-subtitle">GenoGlyph infers somatic mutations and stratifies patient survival directly from routine H&amp;E whole-slide images — across 14 cancer types, 34 prediction tasks, and 982 externally validated patients.</p>
+        <div class="hero-ctas">
+          <a href="results.html" class="btn-primary">Explore Results</a>
+          <a href="survival.html" class="btn-secondary">Survival Analysis</a>
+          <a href="pathways.html" class="btn-secondary">Pathway Concordance</a>
+          <a href="https://u.osu.edu/niazilab/" target="_blank" class="btn-secondary">AI4Path Lab ↗</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">6,391</div><div class="hero-stat-label">TCGA Whole-Slide Images</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Solid Tumor Types</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">34</div><div class="hero-stat-label">Prediction Tasks</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">982</div><div class="hero-stat-label">External Validation Patients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip" id="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num" data-count="6391">6,391</div><div class="stat-label">WSIs (TCGA)</div></div>
+      <div><div class="stat-num" data-count="14">14</div><div class="stat-label">Cancer Types</div></div>
+      <div><div class="stat-num" data-count="34">34</div><div class="stat-label">Mutation Tasks</div></div>
+      <div><div class="stat-num" data-count="6">6</div><div class="stat-label">Pan-Cancer Genes</div></div>
+      <div><div class="stat-num" data-count="982">982</div><div class="stat-label">External Patients</div></div>
+      <div><div class="stat-num" data-count="4">4</div><div class="stat-label">Validation Cohorts</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE CAPABILITIES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Framework Overview</p>
+      <h2>Three Linked Capabilities</h2>
+      <p>GenoGlyph connects H&amp;E histomorphology, oncogenic genomics, and clinical outcomes within a single unified framework.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card card-accent reveal">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--scarlet);margin-bottom:.4rem">01</div>
+        <h3>Genomic Inference</h3>
+        <p style="color:var(--ink-muted);font-size:.88rem;margin-top:.5rem;line-height:1.65">Predicts somatic mutations in 14 clinically actionable genes — <span class="gene-pill">TP53</span> <span class="gene-pill">KRAS</span> <span class="gene-pill">PIK3CA</span> <span class="gene-pill">APC</span> <span class="gene-pill">BRAF</span> and more — directly from routine H&amp;E staining. Peak AUC: 0.98 for TP53 in LUSC.</p>
+      </div>
+      <div class="card card-accent reveal">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--scarlet);margin-bottom:.4rem">02</div>
+        <h3>Pathway Concordance</h3>
+        <p style="color:var(--ink-muted);font-size:.88rem;margin-top:.5rem;line-height:1.65">Predictions validated against matched TCGA RNA-seq via ssGSEA, confirming that morphological signals track functional oncogenic signaling — not just genomic labels. Effect sizes up to r<sub>b</sub> = 0.44 (PIK3CA→mTORC1).</p>
+      </div>
+      <div class="card card-accent reveal">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--scarlet);margin-bottom:.4rem">03</div>
+        <h3>Prognostic Stratification</h3>
+        <p style="color:var(--ink-muted);font-size:.88rem;margin-top:.5rem;line-height:1.65">Genomic-aware representations stratify OS, DFS, RFS, and PFS across 4 independent external cohorts (n=982) without any molecular testing. KRAS in CRC: landmark-significant at every annual timepoint through year 5.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICAL APPLICATIONS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Clinical Utility</p>
+      <h2>Five Dimensions of Clinical Impact</h2>
+      <p>GenoGlyph's morphology-first approach enables novel diagnostic and therapeutic workflows beyond conventional NGS-dependent pipelines.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.1rem" id="app-cards"></div>
+  </div>
+</section>
+
+<!-- TOP RESULTS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Mutation Prediction</p>
+      <h2>Top AUC Highlights vs Prior Work</h2>
+      <p>GenoGlyph outperforms benchmarks from Kather et al. on all availablecomparisons. <a href="results.html" style="color:var(--scarlet);font-weight:600">→ Full results including Saldanha et al. and Chen et al.</a></p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <thead><tr><th>Cancer</th><th>Gene</th><th>GenoGlyph AUC</th><th style="min-width:130px"></th><th>vs Kather et al.</th></tr></thead>
+        <tbody id="top-results-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- VALIDATION COHORTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">External Validation</p>
+      <h2>4 Independent Prospective Cohorts</h2>
+      <p>Mutation probability scores derived from H&amp;E morphology alone stratify patient outcomes — no molecular testing required.</p>
+    </div>
+    <div class="card-grid card-grid-4 reveal" id="cohort-cards"></div>
+  </div>
+</section>
+
+<!-- DARK SECTION: KEY FINDINGS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header reveal"><p class="eyebrow" style="color:rgba(255,255,255,.45)">Key Findings</p><h2 style="color:var(--white)">What GenoGlyph Demonstrates</h2></div>
+    <div class="card-grid reveal">
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:1.4rem">
+        <h3 style="color:var(--white);margin-bottom:.5rem">Morphology Encodes Genomics</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:.87rem;line-height:1.65">H&amp;E slides carry systematic, predictable mutation signals. TP53 prediction achieves AUC 0.98 in LUSC and 0.97 in HNSC — peak performance exceeds all three prior benchmarks.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:1.4rem">
+        <h3 style="color:var(--white);margin-bottom:.5rem">Predictions Track Oncogenic Function</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:.87rem;line-height:1.65">All 5 pan-cancer genes show directionally concordant ssGSEA associations. PIK3CA false positives have elevated mTORC1 (r<sub>b</sub>=+0.17) — likely functional VUS rather than model errors.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:1.4rem">
+        <h3 style="color:var(--white);margin-bottom:.5rem">Representations Carry Prognostic Signal</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:.87rem;line-height:1.65">KRAS in CRC remains landmark-significant at every year from 1–5 (5yr OS: 69.7% vs 82.0%, p&lt;0.01). BRAF stratifies CRC OS/DFS/RFS with HR 2.01–2.28 after FDR correction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACKNOWLEDGMENTS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Acknowledgments</p>
+      <h2>Acknowledgments &amp; Funding</h2>
+    </div>
+    <div style="max-width:820px" class="reveal">
+      <p style="font-size:.88rem;color:var(--ink-muted);line-height:1.8">We thank the patients who contributed samples to TCGA. We acknowledge the National Cancer Institute (NCI) and National Human Genome Research Institute (NHGRI) for providing public access to TCGA data, and Kather et al. for providing gene mutation labels for TCGA patients. We also gratefully acknowledge the <strong>Ohio Supercomputer Center</strong> for providing high-performance computing resources as part of its contract with The Ohio State University College of Medicine. We thank the <strong>Department of Pathology</strong> and the <strong>Comprehensive Cancer Center</strong> at The Ohio State University for their support.</p>
+      <div style="margin-top:1.25rem;padding:1.1rem 1.4rem;background:var(--gray-light);border-radius:var(--radius);border-left:3px solid var(--scarlet)">
+        <p style="font-size:.83rem;color:var(--ink-muted);line-height:1.7"><strong>Funding:</strong> Supported in part by R01 CA276301 (PIs: Niazi and Chen) from the National Cancer Institute, Pelotonia under IRP CC13702 (PIs: Niazi, Vilgelm, and Roy), The Ohio State University Department of Pathology and Comprehensive Cancer Center. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Cancer Institute, National Institutes of Health, or The Ohio State University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="site-data.js"></script><script src="site.js"></script>
+<script>
+renderHeader('home'); renderFooter();
+
+// Clinical apps
+const appEl = document.getElementById('app-cards');
+SITE_DATA.clinicalApplications.forEach(a => {
+  const bullets = a.bullets.map(b => `<li>${b}</li>`).join('');
+  appEl.innerHTML += `<div class="app-card reveal"><div style="display:flex;align-items:flex-start;gap:.75rem"><div class="app-num">${a.id}</div><h3 style="padding-top:.3rem">${a.title}</h3></div><ul class="app-bullets">${bullets}</ul></div>`;
+});
+
+// Top results
+const topData = [
+  {cancer:'LUSC',gene:'TP53',auc:.98,prior:.44},{cancer:'HNSC',gene:'TP53',auc:.97,prior:.70},
+  {cancer:'CRC',gene:'APC',auc:.91,prior:.65},{cancer:'PAAD',gene:'KRAS',auc:.90,prior:.67},
+  {cancer:'LIHC',gene:'TP53',auc:.90,prior:.61},{cancer:'BRCA',gene:'TP53',auc:.86,prior:.78},
+  {cancer:'CRC',gene:'BRAF',auc:.84,prior:.67},{cancer:'BRCA',gene:'PIK3CA',auc:.83,prior:.63},
+  {cancer:'LUAD',gene:'TP53',auc:.76,prior:.72},{cancer:'CRC',gene:'KRAS',auc:.74,prior:.60},
+];
+const tbody = document.getElementById('top-results-body');
+topData.forEach(r => {
+  const d = (r.auc-r.prior).toFixed(2);
+  const w = Math.round(r.auc*130);
+  tbody.innerHTML += `<tr><td><strong>${r.cancer}</strong></td><td><span class="gene-pill">${r.gene}</span></td><td style="font-weight:800;color:var(--scarlet)">${r.auc.toFixed(2)}</td><td><div class="auc-bar-wrap"><div class="auc-bar" style="width:${w}px"></div></div></td><td class="sig">+${d}</td></tr>`;
+});
+
+// Cohort cards
+const cohortMeta = [
+  {code:'CRC', full:'Colorectal Adenocarcinoma',n:422,eps:['OS','DFS','RFS'],top:'BRAF HR 2.01–2.28 (FDR-corrected)\nKRAS landmark-sig yr 1–5'},
+  {code:'LUAD',full:'Lung Adenocarcinoma',n:189,eps:['OS','DFS','RFS'],top:'KRAS HR 1.83 (OS,DFS,RFS)\nTP53 significant on recurrence endpoints'},
+  {code:'PDAC',full:'Pancreatic Ductal Adenocarcinoma',n:275,eps:['OS'],top:'KRAS HR 0.60 protective (p<0.001)\nAPC HR 0.74 (p=0.032)'},
+  {code:'BRCA',full:'Metastatic HR+/HER2− Breast Cancer',n:94,eps:['OS','PFS'],top:'TP53 HR 1.90 PFS (p=0.005)\nPIK3CA HR 0.61 OS (p=0.044)'},
+];
+const cohortEl = document.getElementById('cohort-cards');
+cohortMeta.forEach(c => {
+  const tags = c.eps.map(e => `<span class="endpoint-tag">${e}</span>`).join('');
+  const lines = c.top.split('\n').map(l => `<div style="margin-top:.3rem">→ ${l}</div>`).join('');
+  cohortEl.innerHTML += `<div class="cohort-card"><div class="cohort-n">n=${c.n}</div><div style="font-size:.78rem;color:var(--ink-muted);margin-bottom:.6rem">${c.full}</div><div style="margin-bottom:.75rem">${tags}</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">${lines}</div></div>`;
+});
+</script>
+</body></html>

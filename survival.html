@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GenoGlyph · Survival Analysis</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .sig{color:var(--scarlet);font-weight:700} .ns{color:var(--silver)} .fdr-sig{color:#8B0000;font-weight:700}
+    .km-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem}
+    .km-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+    .km-card-hdr{padding:.6rem .85rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:var(--gray-light)}
+    .km-card-hdr .sig{font-size:.8rem}.km-card-hdr .ns{font-size:.8rem}
+    .km-placeholder{background:var(--gray-light);display:flex;align-items:center;justify-content:center;height:160px;font-size:.75rem;color:var(--silver);flex-direction:column;gap:.4rem}
+    .km-note{padding:.4rem .85rem;font-size:.7rem;color:var(--ink-muted);background:var(--gray-light)}
+    .ci-chip{display:inline-block;padding:.15rem .45rem;border-radius:3px;font-size:.7rem;font-family:var(--font-mono);background:var(--gray-light);color:var(--gray-dark)}
+    .hr-high{color:var(--scarlet)}.hr-low{color:#0066AA}
+  </style>
+</head>
+<body>
+<header id="site-header"></header>
+<div style="background:var(--ink);color:var(--white);padding:3rem 0">
+  <div class="container">
+    <p class="eyebrow">External Validation</p>
+    <h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">Survival Analysis</h1>
+    <p style="color:rgba(255,255,255,.6);margin-top:.5rem;max-width:680px">Complete univariable Cox regression, C-index, and landmark survival tables across all 4 independent external cohorts (n=982). Kaplan–Meier plots are organized by gene, endpoint, and stratification method.</p>
+  </div>
+</div>
+
+<div style="background:var(--scarlet);color:var(--white);padding:1.5rem 0">
+  <div class="container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center">
+    <div><div style="font-size:1.8rem;font-weight:800">982</div><div style="font-size:.75rem;opacity:.8;margin-top:.2rem">Total External Patients</div></div>
+    <div><div style="font-size:1.8rem;font-weight:800">4</div><div style="font-size:.75rem;opacity:.8;margin-top:.2rem">Independent Cohorts</div></div>
+    <div><div style="font-size:1.8rem;font-weight:800">7</div><div style="font-size:.75rem;opacity:.8;margin-top:.2rem">Survival Endpoints</div></div>
+    <div><div style="font-size:1.8rem;font-weight:800">BH-FDR</div><div style="font-size:.75rem;opacity:.8;margin-top:.2rem">Multiple Testing Correction</div></div>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal"><p class="eyebrow">Cohort Selector</p><h2>Survival Results by Cohort</h2><p>All results shown for median-split stratification (High = predicted probability ≥ cohort median). Full Cox regression tables include continuous, binary-median, and threshold-0.5 models.</p></div>
+    <div class="tab-bar reveal" id="cohort-tabs"></div>
+    <div id="cohort-panels"></div>
+  </div>
+</section>
+
+<!-- KM CURVES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal"><p class="eyebrow">Kaplan–Meier Curves</p><h2>KM Plots by Cohort &amp; Gene</h2>
+      <p>Upload the PNG files from your project folder (<code>brca_KM_*.png</code>, <code>CRC_KM_*.png</code>, etc.) to the same directory as these HTML files. Plots will render automatically below.</p>
+    </div>
+    <div class="tab-bar reveal" id="km-tabs">
+      <button class="tab active" data-panel="km-brca">BRCA</button>
+      <button class="tab" data-panel="km-crc">CRC</button>
+      <button class="tab" data-panel="km-lung">LUAD</button>
+      <button class="tab" data-panel="km-pdac">PDAC</button>
+    </div>
+    <div id="km-brca" class="tab-panel active"></div>
+    <div id="km-crc" class="tab-panel"></div>
+    <div id="km-lung" class="tab-panel"></div>
+    <div id="km-pdac" class="tab-panel"></div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="site-data.js"></script><script src="site.js"></script>
+<script>
+renderHeader('survival'); renderFooter();
+initTabs('#cohort-tabs', '#cohort-panels .tab-panel');
+initTabs('#km-tabs', '#km-brca, #km-crc, #km-lung, #km-pdac');
+
+// ─── Build cohort survival tables ───
+const cohortKeys = ['BRCA','CRC','LUNG','PDAC'];
+const cohortLabels = {BRCA:'Metastatic HR+/HER2− Breast (n=94)',CRC:'Colorectal Adenocarcinoma (n=422)',LUNG:'Lung Adenocarcinoma (n=189)',PDAC:'Pancreatic Ductal Adenocarcinoma (n=275)'};
+const tabBar = document.getElementById('cohort-tabs');
+const panelWrap = document.getElementById('cohort-panels');
+
+cohortKeys.forEach((key,i) => {
+  const d = SITE_DATA.survival[key];
+  const isFirst = i===0;
+  tabBar.innerHTML += `<button class="tab${isFirst?' active':''}" data-panel="cpanel-${key}">${key}</button>`;
+
+  // Cox median table
+  const coxRows = d.coxMedian.map(r => {
+    const hrStyle = parseFloat(r.hr) > 1 ? 'hr-high' : 'hr-low';
+    return `<tr>
+      <td><span class="gene-pill">${r.gene}</span></td>
+      <td><span class="endpoint-tag">${r.outcome}</span></td>
+      <td>${r.nhigh}</td><td>${r.nlow}</td><td>${r.evhigh}</td><td>${r.evlow}</td>
+      <td class="${hrStyle}" style="font-weight:700">${r.hr}</td>
+      <td><span class="ci-chip">${r.ci}</span></td>
+      <td>${r.p}</td>
+      <td class="${sigClass(r.stars)}">${r.stars}</td>
+      <td class="${sigClass(r.fdr)}">${r.fdr}</td>
+    </tr>`;
+  }).join('');
+
+  // C-index table
+  const ciRows = d.cindex.map(c => {
+    const ci = c.ci;
+    const barW = Math.round(Math.max(0, ci - 0.4) * 300);
+    return `<tr>
+      <td><span class="gene-pill">${c.gene}</span></td>
+      <td><span class="endpoint-tag">${c.outcome}</span></td>
+      <td style="font-weight:700;${ci>0.55?'color:var(--scarlet)':''}">${ci.toFixed(4)}</td>
+      <td><div class="auc-bar-wrap"><div class="auc-bar" style="width:${barW}px;background:${ci>0.55?'var(--scarlet)':'var(--silver)'}"></div></div></td>
+    </tr>`;
+  }).join('');
+
+  panelWrap.innerHTML += `
+  <div id="cpanel-${key}" class="tab-panel${isFirst?' active':''}">
+    <h3 style="margin-bottom:1.25rem">${cohortLabels[key]}</h3>
+    <h4 style="margin-bottom:.6rem;font-family:var(--font-body)">Univariable Cox Regression — Binary Median Split (High vs Low)</h4>
+    <p style="font-size:.78rem;color:var(--ink-muted);margin-bottom:.75rem">High group = predicted probability ≥ cohort median. HR>1 = worse survival in High group. Stars = unadjusted p; FDR = Benjamini–Hochberg corrected.</p>
+    <div class="table-wrap" style="margin-bottom:1.75rem">
+      <table class="data-table">
+        <thead><tr><th>Gene</th><th>Endpoint</th><th>N High</th><th>N Low</th><th>Ev High</th><th>Ev Low</th><th>HR</th><th>95% CI</th><th>p-value</th><th>Sig</th><th>FDR</th></tr></thead>
+        <tbody>${coxRows}</tbody>
+      </table>
+    </div>
+    <h4 style="margin-bottom:.6rem;font-family:var(--font-body)">Concordance Index (C-index)</h4>
+    <p style="font-size:.78rem;color:var(--ink-muted);margin-bottom:.75rem">Computed using negated predicted probability as risk score. C-index>0.5 = higher probability associates with worse survival.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Gene</th><th>Endpoint</th><th>C-index</th><th style="min-width:120px"></th></tr></thead>
+        <tbody>${ciRows}</tbody>
+      </table>
+    </div>
+  </div>`;
+});
+
+// ─── Landmark survival table ───
+// Build per-cohort KM panels with full landmark data
+function buildKMPanel(panelId, cohortKey) {
+  const d = SITE_DATA.survival[cohortKey];
+  const panel = document.getElementById(panelId);
+  if (!d || !panel) return;
+
+  // Group KM entries by gene
+  const byGene = {};
+  d.km.forEach(k => { if (!byGene[k.gene]) byGene[k.gene] = []; byGene[k.gene].push(k); });
+
+  let html = '';
+  Object.entries(byGene).forEach(([gene, entries]) => {
+    html += `<div style="margin-bottom:2rem"><h4 style="margin-bottom:.75rem;font-family:var(--font-body);color:var(--gray-dark)"><span class="gene-pill">${gene}</span></h4>`;
+    html += '<div class="km-grid">';
+    entries.forEach(k => {
+      const sigCls = k.ls !== 'ns' ? 'sig' : 'ns';
+      const imgPath = k.file;
+      html += `<div class="km-card">
+        <div class="km-card-hdr">
+          <div><span style="font-size:.78rem;font-weight:700">${k.outcome}</span> <span style="font-size:.72rem;color:var(--gray)">${k.split}</span></div>
+          <span class="${sigCls}">p=${k.lp} ${k.ls !== 'ns' ? k.ls : ''}</span>
+        </div>
+        <img src="${imgPath}" alt="${gene} ${k.outcome} ${k.split}" onerror="this.parentElement.querySelector('.km-placeholder').style.display='flex';this.style.display='none'">
+        <div class="km-placeholder" style="display:none">
+          <span>📁 Upload image to show plot</span>
+          <span style="font-family:var(--font-mono)">${imgPath}</span>
+        </div>
+        <div class="km-note">n High=${k.nh} · n Low=${k.nl} · Ev High=${k.eh} · Ev Low=${k.el}</div>
+        <div class="km-note" style="border-top:1px solid var(--border)">
+          <strong>Year:</strong> 1yr ${k.y1[0]}% vs ${k.y1[1]}% <span class="${sigClass(k.y1[2])}">${k.y1[2]}</span> &nbsp;|&nbsp;
+          3yr ${k.y3[0]}% vs ${k.y3[1]}% <span class="${sigClass(k.y3[2])}">${k.y3[2]}</span> &nbsp;|&nbsp;
+          5yr ${k.y5[0]}% vs ${k.y5[1]}% <span class="${sigClass(k.y5[2])}">${k.y5[2]}</span>
+        </div>
+      </div>`;
+    });
+    html += '</div></div>';
+  });
+  panel.innerHTML = html;
+}
+
+function sigClass(s){ return (s && s!=='ns') ? 'sig' : 'ns'; }
+
+buildKMPanel('km-brca','BRCA');
+buildKMPanel('km-crc','CRC');
+buildKMPanel('km-lung','LUNG');
+buildKMPanel('km-pdac','PDAC');
+</script>
+</body></html>

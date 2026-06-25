@@ -1,0 +1,8 @@
+cancer,gene,pathway,is_LOF,n_FP,n_TN,U,p_value,effect_size_rb,interpretation
+brca,TP53,DNA_REPAIR,True,120,582,45398.0,0.0000,-0.300,FP pathway-suppressed vs TN — concordant with LOF biology (VUS likely functional)
+brca,PIK3CA,MTORC1_SIGNALING,False,277,430,49339.0,0.0001,+0.172,FP pathway-elevated vs TN — concordant with activating biology (VUS likely functional)
+crc,PIK3CA,PI3K_AKT_MTOR_SIGNALING,False,151,264,23732.0,0.0012,-0.191,FP pathway-suppressed vs TN — unexpected for activating gene; may be passenger
+crc,TP53,DNA_REPAIR,True,81,177,5494.0,0.0026,+0.234,FP pathway-elevated vs TN — unexpected for LOF gene; may be GOF variant or noise
+brca,TP53,APOPTOSIS,True,120,582,40126.0,0.0101,-0.149,FP pathway-suppressed vs TN — concordant with LOF biology (VUS likely functional)
+paad,TP53,DNA_REPAIR,True,25,46,775.0,0.0163,-0.348,FP pathway-suppressed vs TN — concordant with LOF biology (VUS likely functional)
+paad,TP53,P53_PATHWAY,True,25,46,742.0,0.0450,-0.290,FP pathway-suppressed vs TN — concordant with LOF biology (VUS likely functional)
